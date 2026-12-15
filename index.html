@@ -1,26 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Responsive Form</title>
-    <script type="text/javascript" src="loadloc.js" defer></script>
+
+    <!-- Tentar evitar problemas de cache no GitHub Pages -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Formulário de Encomenda</title>
+
+    <!-- Parte II: aqui vai entrar o <link rel="stylesheet" href="styles.css"> -->
+
+    <!-- Script já fornecido que preenche a lista de países -->
+    <script src="loadloc.js" defer></script>
 </head>
 <body>
+    <header>
+        <h1>Formulário de Encomenda</h1>
+    </header>
 
-<header>Using CSS to style an HTML Form</header>
-<article>
-<div>
-  <form id="myform" action="">
-    <!-- TODO TODO TODO -->
+    <main>
+        <form id="orderForm" action="#" method="post">
 
-    <!-- List of Countries -->
-    <select id="loc" name="country1">
-    </select>
+            <!-- ===== Informação Pessoal ===== -->
+            <fieldset>
+                <legend>Personal Information</legend>
 
-  </form>
-</div>
-</article>
-<footer>pedromoreira 2024</footer>
+                <p>
+                    <label for="title">Title</label>
+                    <select id="title" name="title">
+                        <option value="">-- Select --</option>
+                        <option value="Mr">Mr.</option>
+                        <option value="Mrs">Mrs.</option>
+                        <option value="Ms">Ms.</option>
+                        <option value="Dr">Dr.</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName"
+                           autocomplete="given-name" required>
+                </p>
+
+                <p>
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName"
+                           autocomplete="family-name" required>
+                </p>
+
+                <p>
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="username@domain.com"
+                           autocomplete="email" required>
+                </p>
+            </fieldset>
+
+            <!-- ===== Morada ===== -->
+            <fieldset>
+                <legend>Address</legend>
+
+                <p>
+                    <label for="street">Street *</label>
+                    <input type="text" id="street" name="street"
+                           autocomplete="street-address" required>
+                </p>
+
+                <p>
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city"
+                           autocomplete="address-level2" required>
+                </p>
+
+                <p>
+                    <label for="postalCode">Postal Code *</label>
+                    <input type="text" id="postalCode" name="postalCode"
+                           placeholder="1234-567"
+                           pattern="\d{4}-\d{3}"
+                           title="Formato DDDD-DDD (ex: 2400-441)"
+                           autocomplete="postal-code" required>
+                </p>
+
+                <p>
+                    <label for="country">Country *</label>
+                    <!-- As opções são criadas pelo loadloc.js.
+                         Confirma que o id é o mesmo que o script espera! -->
+                    <select id="country" name="country" required>
+                        <option value="">-- Select a country --</option>
+                    </select>
+                </p>
+            </fieldset>
+
+            <!-- ===== Pagamento ===== -->
+            <fieldset>
+                <legend>Payment Details</legend>
+
+                <fieldset>
+                    <legend>Credit Card Type *</legend>
+                    <p>
+                        <input type="radio" id="visa" name="cardType" value="visa" required>
+                        <label for="visa">Visa</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="mastercard" name="cardType" value="mastercard">
+                        <label for="mastercard">Mastercard</label>
+                    </p>
+                    <p>
+                        <input type="radio" id="sas" name="cardType" value="sas">
+                        <label for="sas">SAS</label>
+                    </p>
+                </fieldset>
+
+                <p>
+                    <label for="cardNumber">Card Number *</label>
+                    <input type="text" id="cardNumber" name="cardNumber"
+                           inputmode="numeric"
+                           placeholder="13 a 19 dígitos"
+                           pattern="\d{13,19}"
+                           minlength="13" maxlength="19"
+                           title="Entre 13 e 19 dígitos, sem espaços"
+                           autocomplete="cc-number" required>
+                </p>
+
+                <p>
+                    <label for="expiryDate">Expiry Date *</label>
+                    <input type="month" id="expiryDate" name="expiryDate"
+                           autocomplete="cc-exp" required>
+                </p>
+            </fieldset>
+
+            <!-- ===== Termos ===== -->
+            <fieldset>
+                <legend>Terms and Conditions</legend>
+                <p>
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the terms and conditions *</label>
+                </p>
+            </fieldset>
+
+            <p>
+                <input type="submit" value="Submit">
+            </p>
+
+        </form>
+    </main>
 </body>
 </html>
