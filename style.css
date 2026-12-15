@@ -132,6 +132,25 @@ select:user-valid {
     border-color: #16a34a;
 }
 
+/* ===== Parte III: erros vindos do validation.js ===== */
+input.invalid,
+select.invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.error-message {
+    display: block;
+    min-height: 1em;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
+
+.error-message:empty {
+    display: none;
+}
+
 /* ===== Botão ===== */
 input[type="submit"] {
     width: 100%;
