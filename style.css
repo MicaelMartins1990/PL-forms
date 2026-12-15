@@ -1,77 +1,178 @@
-/* Basic reset */
+/* ===== Base ===== */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
-    font-family: sans-serif;
-    font-size: 12px;
 }
 
-/* Container styling */
+body {
+    margin: 0;
+    padding: 1rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #222;
+    background-color: #f2f4f7;
+}
+
+header h1 {
+    text-align: center;
+    font-size: 1.6rem;
+    margin: 0.5rem 0 1rem;
+}
+
+/* ===== Formulário: uma coluna centrada ===== */
 form {
-    max-width: 600px;
-    margin: 1em auto;
-    padding: 1em;
-    /* ... */
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
-/* Fieldset styling */
+/* ===== Agrupamento: fieldset + legend ===== */
 fieldset {
-    /* ... */
-    border: 1px solid #ccc;
-    position: relative;
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
 }
 
-/* Legend styling */
 legend {
-     /* ... */
-    border: 1px solid green;
+    padding: 0 0.5rem;
+    font-weight: 600;
+    color: #1d4ed8;
 }
 
-/* Label and input styling */
+/* fieldset dentro de fieldset (tipo de cartão) mais discreto */
+fieldset fieldset {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-style: dashed;
+}
+
+fieldset fieldset legend {
+    color: #222;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+form p {
+    margin: 0 0 0.9rem;
+}
+
+/* ===== Labels ===== */
 label {
     display: block;
-    /* ... */
+    margin-bottom: 0.3rem;
+    font-weight: 500;
 }
 
+/* ===== Campos ===== */
 input[type="text"],
 input[type="email"],
-input[type="password"],
-textarea,
-select{
-    /* ... */
-    border: 1px solid #ccc;
+input[type="month"],
+select {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: inherit;
+    background-color: #fff;
+    border: 1px solid #b6bcc6;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-/* Checkbox styling */
+::placeholder {
+    color: #9aa1ad;
+}
+
+/* Destacar o campo com foco */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+/* ===== Radio buttons e checkbox: na mesma linha que o label ===== */
+fieldset fieldset p {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 1rem 0 0;
+}
+
+input[type="radio"],
 input[type="checkbox"] {
-    margin-right: 1em;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0 0.4rem 0 0;
+    accent-color: #2563eb;
 }
 
-/* Button styling */
-button[type="submit"],
+input[type="radio"] + label,
+input[type="checkbox"] + label {
+    display: inline;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* ===== Válido / inválido =====
+   :user-invalid só se aplica depois de o utilizador interagir,
+   para não aparecer tudo a vermelho logo ao abrir a página */
+input:user-invalid,
+select:user-invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+input[type="text"]:user-valid,
+input[type="email"]:user-valid,
+input[type="month"]:user-valid,
+select:user-valid {
+    border-color: #16a34a;
+}
+
+/* ===== Botão ===== */
 input[type="submit"] {
-    /* ... */
-    background-color: #007BFF;
-
+    width: 100%;
+    padding: 0.75rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
-button[type="submit"]:hover,
 input[type="submit"]:hover {
-    background-color: #0056b3;
+    background-color: #1d4ed8;
 }
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
+input[type="submit"]:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.4);
+    outline-offset: 2px;
+}
+
+/* ===== Responsivo: telemóvel ===== */
+@media (max-width: 520px) {
+    body {
+        padding: 0.5rem;
+    }
+
     form {
-        padding: 1em;
+        padding: 1rem;
+        box-shadow: none;
     }
 
-    button[type="submit"],
-    input[type="submit"] {
-        font-size: 1.2em;
+    fieldset {
+        padding: 0.75rem;
+    }
+
+    /* tipos de cartão um por linha */
+    fieldset fieldset p {
+        display: flex;
+        margin-bottom: 0.4rem;
     }
 }
-
-
